@@ -1,0 +1,18 @@
+---
+vips:
+  - descr: vip_wan_192_168_40_99__24
+    interface: wan
+    network: 192.168.40.99/24
+  
+  - descr: vip_opt1_192_168_41_1__24
+    interface: opt1
+    network: 192.168.41.1/24
+
+  - descr: vip_opt2_192_168_42_1__24
+    interface: opt2
+    network: 192.168.42.1/24
+  
+  - descr: vip_opt3_192_168_43_1__24
+    interface: opt3
+    network: 192.168.43.1/24
+

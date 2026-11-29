@@ -1,0 +1,12 @@
+---
+container_vips:
+  - container: server
+    local: 192.168.40.42
+    prefixlen: 24
+    label: eth0
+  
+  - container: client1
+    local: 192.168.41.42
+    prefixlen: 24
+    label: eth0
+  

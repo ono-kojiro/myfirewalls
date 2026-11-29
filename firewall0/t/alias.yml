@@ -1,0 +1,79 @@
+---
+aliases:
+- name: alias_nw_wan
+  type: network
+  content: 172.16.0.0/24
+  enabled: 1
+  categories: test
+  description: Alias of WAN Network
+
+- name: alias_nw_opt1
+  type: network
+  content: 172.16.1.0/24
+  enabled: 1
+  categories: test
+  description: Alias of OPT1 Network
+
+- name: alias_nw_opt2
+  type: network
+  content: 172.16.2.0/24
+  enabled: 1
+  categories: test
+  description: Alias of OPT2 Network
+
+- name: alias_nw_opt3
+  type: network
+  content: 172.16.3.0/24
+  enabled: 1
+  categories: test
+  description: Alias of OPT3 Network
+
+- name: alias_nw_opt4
+  type: network
+  content: 172.16.4.0/24
+  enabled: 1
+  categories: test
+  description: Alias of OPT4 Network
+
+- name: alias_nw_192_168_1_0__24
+  type: network
+  content: 192.168.1.0/24
+  enabled: 1
+  categories: test
+  description: Alias of Network
+
+- name: alias_host_ldapserver
+  type: host
+  content: 192.168.1.72
+  enabled: 1
+  categories: test
+  description: Alias of LDAP Server
+
+- name: alias_net_192_168_42_0_24
+  type: network
+  content: 192.168.42.0/24
+  enabled: 1
+  categories: test
+  description: 'Alias of NW 192.168.42.0/24'
+
+- name: alias_net_192_168_13_0_24
+  type: network
+  content: 192.168.13.0/24
+  enabled: 1
+  categories: test
+  description: 'Alias of NW 192.168.13.0/24'
+
+- name: alias_port_1234
+  type: port
+  content: '1234'
+  enabled: 1
+  categories: test
+  description: Alias of port 1234
+
+- name: alias_port_9999
+  type: port
+  content: '9999'
+  enabled: 1
+  categories: test
+  description: 'Alias of port 9999'
+

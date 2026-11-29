@@ -1,0 +1,99 @@
+---
+rules:
+- description: Test policy for alias migration
+  categories: test
+  action: pass
+  interface: wan
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_nw_wan
+  destination_net: alias_host_ldapserver
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 100
+  destination_port: alias_port_1234
+- description: allow connection from opt1 to wan
+  categories: test
+  action: pass
+  interface: opt1
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_nw_opt1
+  destination_net: alias_nw_wan
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 101
+  destination_port: any
+- description: allow connection from opt2 to wan
+  categories: test
+  action: pass
+  interface: opt2
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_nw_opt2
+  destination_net: alias_nw_wan
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 102
+  destination_port: any
+- description: allow connection from opt3 to wan
+  categories: test
+  action: pass
+  interface: opt3
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_nw_opt3
+  destination_net: alias_nw_wan
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 103
+  destination_port: any
+- description: allow connection from opt4 to wan
+  categories: test
+  action: pass
+  interface: opt4
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_nw_opt4
+  destination_net: alias_nw_wan
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 104
+  destination_port: any
+- description: allow VIP connection from opt2
+  categories: test
+  action: pass
+  interface: opt2
+  direction: in
+  ipprotocol: inet
+  protocol: TCP
+  source_net: alias_net_192_168_42_0_24
+  destination_net: alias_net_192_168_13_0_24
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 200
+  destination_port: alias_port_9999
+- description: allow ICMP from opt1 to wan
+  categories: test
+  action: pass
+  interface: opt1
+  direction: in
+  ipprotocol: inet
+  protocol: ICMP
+  source_net: alias_nw_opt1
+  destination_net: alias_nw_wan
+  enabled: 1
+  quick: 1
+  statetype: keep
+  sequence: 301

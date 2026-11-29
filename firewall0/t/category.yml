@@ -1,0 +1,23 @@
+---
+categories:
+  - name: admin
+    color: ff0000
+  
+  - name: test
+    color: "000000"
+  
+  - name: test-yellow
+    color: ffff00
+  
+  - name: test-grey
+    color: 808080
+  
+  - name: test-purple
+    color: 800080
+
+  - name: test-green
+    color: 00ff00
+
+  - name: test-blue
+    color: 0000ff
+
