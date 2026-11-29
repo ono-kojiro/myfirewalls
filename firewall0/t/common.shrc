@@ -1,0 +1,11 @@
+opncli="python3 -m opnsense.opncli.cli"
+
+get_category_uuid()
+{
+  name="$1"
+  #echo "DEBUG: name is '$name'" 1>&2
+  uuid=$(opncli firewall category search_item | jq -c -r ".rows[] | select(.name == \"$name\") | .uuid")
+  #echo "DEBUG: uuid is '$uuid'" 1>&2
+  echo $uuid
+}
+
