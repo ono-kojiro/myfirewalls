@@ -3,14 +3,7 @@
 num=$(cat alias.yml | yq ".aliases | length")
 
 echo "1..$num"
-
-. ./common.shrc
-
 cat_name="test"
-cat_uuid=$(get_category_uuid "$cat_name")
-
-echo $cat_name
-echo $cat_uuid
 
 cat alias.yml | yq -c '.aliases[]' |
     while read -r item; do

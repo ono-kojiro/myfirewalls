@@ -1,64 +1,41 @@
 #!/bin/sh
 
-. ./common.shrc
-
-opncli firewall category search_item > search_category.json
-cat_uuid=$(cat search_category.json | jq -r -c '.rows[] | select(.name == "test") | .uuid')
-cat_name=$(cat search_category.json | jq -r -c '.rows[] | select(.name == "test") | .name')
-
-
 num=$(cat rule.yml | yq -c '.rules | length')
-num_test=$(expr 2 + $num \* 3)
+num_test=$(expr 1 + $num \* 3)
 
 echo "1..$num_test"
 
-cmd="$opncli firewall filter search_rule"
-eval "$cmd" > search_rule_before.json
-if [ "$?" -eq 0 ]; then
-  echo "ok - search_rule passed"
-else
-  echo "not ok - search_rule failed"
-fi
-
-cat search_rule_before.json | jq -c '
-  .rows[]
-  | select(."%categories" == "test")
+cat rule.yml | yq -c '
+  .rules[]
   | {
-      uuid,
-      enabled,
-      categories,
-      "%categories",
       description
     }
   ' | \
   while read -r item; do
-      uuid=$(echo "$item" | jq -r '.uuid')
-      enabled=$(echo "$item" | jq -r '.enabled')
       descr=$(echo "$item" | jq -r '.description')
-      category=$(echo "$item" | jq -r '."%categories"')
-      echo "DEBUG: $category, $uuid, $enabled, $descr"
-
-      $opncli firewall filter set_rule enabled=1 --descr="$descr"
+      cmd="opncli firewall filter set_rule enabled=1 --descr='$descr'"
+      eval "$cmd"
       if [ "$?" -eq 0 ]; then
-          echo "ok - set_rule enable=1 passed"
+          echo "ok - $cmd"
       else
-          echo "not ok - set_rule enable=1 failed"
+          echo "not ok - $cmd"
       fi
-
-      $opncli firewall filter apply
+      
+      cmd="opncli firewall filter apply"
+      eval "$cmd"
       if [ "$?" -eq 0 ]; then
-          echo "ok - apply passed"
+          echo "ok - $cmd"
       else
-          echo "not ok - apply failed"
+          echo "not ok - $cmd"
       fi
-  done
+    done
 
-cmd="$opncli firewall filter search_rule"
+cmd="opncli firewall filter search_rule"
 eval "$cmd" > search_rule_after.json
 if [ "$?" -eq 0 ]; then
-  echo "ok - search_rule passed"
+  echo "ok - $cmd"
 else
-  echo "not ok - search_rule failed"
+  echo "not ok - $cmd"
 fi
 
 cat search_rule_after.json | jq -c '
@@ -79,11 +56,9 @@ cat search_rule_after.json | jq -c '
       category=$(echo "$item" | jq -r '."%categories"')
       echo "DEBUG: $category, $uuid, $enabled, $descr"
       if [ "$enabled" -eq 1 ]; then
-          echo "ok - check enabled=1 passed"
+          echo "ok - enable passed"
       else
-          echo "not ok - check enabled=1 failed"
+          echo "not ok - enable failed"
       fi
-
   done
-
 

@@ -1,7 +1,5 @@
 #!/bin/sh
 
-. ./common.shrc
-
 cat_name="test"
 
 num=$(cat rule.yml | yq -c '.rules | length')
